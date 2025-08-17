@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Jumpscare Preto</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            background-color: black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+        #scare {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: black;
+            z-index: 1000;
+        }
+        #scare img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+    <h1>Clique ou espere… 👀</h1>
+
+    <div id="scare">
+        <img src="https://i.imgur.com/000000.png" alt="Preto Total"> <!-- imagem preta -->
+        <audio autoplay>
+            <source src="https://www.myinstants.com/pt/instant/grito-meme-23095/?utm_source=copy&utm_medium=share" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <script>
+        function triggerScare() {
+            document.getElementById("scare").style.display = "block";
+        }
+
+        // Jumpscare ao clicar
+        document.addEventListener("click", triggerScare);
+
+        // Jumpscare automático após 5 segundos
+        setTimeout(triggerScare, 5000);
+    </script>
+</body>
+</html>
